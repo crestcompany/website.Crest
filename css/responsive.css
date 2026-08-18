@@ -1,0 +1,333 @@
+@media (max-width:768px){
+
+    .container{
+        width:95%;
+    }
+
+    /* الشريط العلوي */
+    .top-bar .container{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:10px;
+    }
+
+    .top-left,
+    .top-right{
+        width:auto;
+        display:flex;
+        align-items:center;
+        gap:12px;
+    }
+
+    /* شريط التنقل */
+    .navbar{
+        height:auto;
+        padding:15px 0;
+    }
+
+    .navbar .container{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:15px;
+    }
+
+    .logo img{
+        width:120px;
+    }
+
+    .nav-links{
+        display:flex;
+        flex-direction:row;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:20px;
+    }
+
+    .main-btn{
+        display:none;
+    }
+
+    /* الهيرو */
+    .hero-container{
+        display:flex;
+        flex-direction:column-reverse;
+        align-items:center;
+        text-align:center;
+        gap:30px;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+        line-height:1.3;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .hero-image img{
+        width:280px;
+    }
+
+    /* الخدمات */
+    .services-grid{
+        grid-template-columns:1fr;
+    }
+
+    /* الإحصائيات */
+    .stats-box{
+        grid-template-columns:1fr 1fr;
+    }
+
+    /* الشركات */
+    .client-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    /* الفوتر */
+    .footer-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-social{
+        justify-content:center;
+    }
+
+    .banner-content,
+    .banner-buttons{
+        text-align:center;
+    }
+
+    .contact-banner .container{
+        flex-direction:column;
+    }
+
+}
+@media (max-width:768px){
+
+    .menu{
+        display:block;
+        font-size:30px;
+        color:#0B1F4D;
+        cursor:pointer;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        background:#fff;
+        margin-top:15px;
+        padding:20px 0;
+        border-top:1px solid #eee;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links li{
+        width:100%;
+        text-align:center;
+        padding:12px 0;
+    }
+
+    .main-btn{
+        display:none;
+    }
+
+    .navbar .container{
+        flex-direction:row;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+    }
+
+    .logo img{
+        width:130px;
+    }
+
+}
+@media (max-width:768px){
+
+    .menu{
+        display:block !important;
+        order:1;
+    }
+
+    .logo{
+        order:2;
+    }
+
+    .nav-links{
+        display:none !important;
+        width:100%;
+        flex-direction:column;
+        background:#fff;
+        margin-top:15px;
+    }
+
+    .nav-links.active{
+        display:flex !important;
+    }
+
+    .nav-links li{
+        text-align:center;
+        padding:15px 0;
+        border-bottom:1px solid #eee;
+    }
+
+}
+.hero-buttons{
+    justify-content:center;
+    align-items:center;
+    width:100%;
+}
+
+.hero-buttons .gold-btn,
+.hero-buttons .border-btn{
+    width:90%;
+    max-width:320px;
+}
+.footer-about{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+.footer-logo{
+    margin:0 auto 25px;
+}
+@media (max-width:768px){
+
+    .flyer-gallery{
+        grid-template-columns:1fr;
+    }
+
+    .flyer-section h2{
+        font-size:34px;
+    }
+
+}
+/* ==========================================
+   Package Pages Mobile
+========================================== */
+
+@media (max-width:768px){
+
+.package-banner{
+
+    padding:50px 20px;
+
+}
+
+.package-banner h1{
+
+    font-size:42px;
+    line-height:1.3;
+
+}
+
+.package-banner p{
+
+    font-size:18px;
+    line-height:1.8;
+
+}
+
+/* تحويل الصفحة لعمود واحد */
+
+.package-grid{
+
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+
+}
+
+/* صندوق السعر */
+
+.package-sidebar{
+
+    order:2;
+    width:100%;
+
+}
+
+.package-card{
+
+    position:static !important;
+    width:100%;
+
+}
+
+/* محتوى الصفحة */
+
+.package-content{
+
+    order:1;
+    width:100%;
+
+}
+
+/* الصورة */
+
+.package-image img{
+
+    width:100%;
+    height:auto;
+    border-radius:18px;
+
+}
+
+/* عن الباقة */
+
+.tab-content{
+
+    padding:25px;
+
+}
+
+.tab-content h3{
+
+    font-size:25px;
+
+}
+
+.tab-content p{
+
+    font-size:17px;
+    line-height:2;
+
+}
+
+/* المعلومات */
+
+.package-header{
+
+    text-align:center;
+
+}
+
+.package-meta{
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+
+}
+
+.buy-btn,
+.telegram-btn{
+
+    width:100%;
+
+}
+
+}

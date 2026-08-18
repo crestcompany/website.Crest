@@ -1,0 +1,997 @@
+/* =========================================
+   CREST CHECKOUT
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+
+    font-family: "Cairo", sans-serif;
+
+    background: #0b0d0f;
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+.checkout-page {
+
+    min-height: 100vh;
+
+    padding: 35px 15px;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #161a1d 0%,
+            #0b0d0f 55%,
+            #070809 100%
+        );
+
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.checkout-container {
+
+    width: 100%;
+
+    max-width: 520px;
+
+    margin: auto;
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.checkout-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #282c2f;
+
+}
+
+
+.header-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #15191b;
+
+    border: 1px solid #244f55;
+
+    color: #00d9e9;
+
+    font-size: 20px;
+
+}
+
+
+.checkout-header h1 {
+
+    margin: 0;
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+}
+
+
+.checkout-header span {
+
+    display: block;
+
+    margin-top: 2px;
+
+    color: #777;
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.checkout-section {
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid #292d30;
+
+}
+
+
+.section-title {
+
+    display: block;
+
+    font-size: 10px;
+
+    color: #666;
+
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.checkout-section h2 {
+
+    margin: 0;
+
+    color: #00d9e9;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================
+   CAPABILITIES
+========================================= */
+
+.capabilities {
+
+    list-style: none;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+.capabilities li {
+
+    position: relative;
+
+    padding-right: 14px;
+
+    margin: 8px 0;
+
+    color: #d1d1d1;
+
+    font-size: 12px;
+
+}
+
+
+.capabilities li::before {
+
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+
+    top: 7px;
+
+    width: 5px;
+
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #00d9e9;
+
+}
+
+
+/* =========================================
+   TOTAL
+========================================= */
+
+.total-section {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 24px 0;
+
+}
+
+
+.total-section span {
+
+    font-size: 11px;
+
+    color: #777;
+
+    font-weight: 700;
+
+}
+
+
+.total-section strong {
+
+    font-size: 26px;
+
+    color: #ffffff;
+
+}
+
+
+/* =========================================
+   PAYMENT BOX
+========================================= */
+
+.payment-box {
+
+    border: 1px solid #0a6871;
+
+    border-radius: 15px;
+
+    background: #111416;
+
+    padding: 18px;
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.35);
+
+}
+
+
+/* =========================================
+   PAYMENT HEADER
+========================================= */
+
+.payment-box-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+.payment-box-header h3 {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+}
+
+
+.payment-box-header h3 i {
+
+    color: #00d9e9;
+
+    margin-left: 6px;
+
+}
+
+
+.payment-box-header p {
+
+    margin: 4px 0 0;
+
+    color: #777;
+
+    font-size: 10px;
+
+}
+
+
+.amount-badge {
+
+    border: 1px solid #075d64;
+
+    color: #00d9e9;
+
+    background: #102326;
+
+    border-radius: 4px;
+
+    padding: 6px 8px;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+}
+
+
+.payment-description {
+
+    color: #777;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+    margin: 15px 0;
+
+}
+
+
+/* =========================================
+   VISA BUTTON
+========================================= */
+
+.visa-button {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: 5px;
+
+    padding: 13px;
+
+    background: #ffc439;
+
+    color: #111;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+
+.visa-button:hover {
+
+    background: #ffd35d;
+
+    transform: translateY(-1px);
+
+}
+
+
+.visa-button i {
+
+    margin-left: 7px;
+
+}
+
+
+/* =========================================
+   VODAFONE
+========================================= */
+
+.vodafone-payment {
+
+    margin-top: 10px;
+
+    padding: 16px;
+
+    border-radius: 8px;
+
+    background: #181a1c;
+
+    border: 1px solid #292d30;
+
+}
+
+
+.vodafone-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+.vodafone-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 6px;
+
+    background: #222527;
+
+    color: #e60000;
+
+    font-size: 17px;
+
+}
+
+
+.vodafone-header h3 {
+
+    margin: 0;
+
+    font-size: 13px;
+
+}
+
+
+.vodafone-header p {
+
+    margin: 3px 0 0;
+
+    color: #777;
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================
+   WALLET
+========================================= */
+
+.wallet {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 11px 12px;
+
+    margin-top: 14px;
+
+    background: #101214;
+
+    border-radius: 5px;
+
+}
+
+
+.wallet span {
+
+    color: #777;
+
+    font-size: 10px;
+
+}
+
+
+.wallet strong {
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+}
+
+
+.vodafone-text {
+
+    color: #777;
+
+    font-size: 10px;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================================
+   RECEIPT BUTTONS
+========================================= */
+
+.receipt-buttons {
+
+    display: flex;
+
+    gap: 8px;
+
+}
+
+
+.receipt-buttons a {
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 9px 5px;
+
+    border-radius: 5px;
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    background: #202326;
+
+    border: 1px solid #34383b;
+
+    font-size: 9px;
+
+    transition: .3s;
+
+}
+
+
+.receipt-buttons a:hover {
+
+    border-color: #00d9e9;
+
+    color: #00d9e9;
+
+}
+
+
+.receipt-buttons i {
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   BACK
+========================================= */
+
+.back-button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    background: #202326;
+
+    border-radius: 5px;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    transition: .3s;
+
+}
+
+
+.back-button:hover {
+
+    background: #292d30;
+
+}
+
+
+/* =========================================
+   SECURITY
+========================================= */
+
+.secure-payment {
+
+    text-align: center;
+
+    margin-top: 18px;
+
+    color: #555;
+
+    font-size: 9px;
+
+}
+
+
+.secure-payment i {
+
+    color: #00aab6;
+
+    margin-left: 5px;
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .checkout-page {
+
+        padding: 20px 10px;
+
+    }
+
+    .checkout-container {
+
+        max-width: 100%;
+
+    }
+
+    .checkout-header h1 {
+
+        font-size: 18px;
+
+    }
+
+    .checkout-section h2 {
+
+        font-size: 16px;
+
+    }
+
+    .total-section strong {
+
+        font-size: 23px;
+
+    }
+
+    .payment-box {
+
+        padding: 15px;
+
+    }
+
+    .receipt-buttons {
+
+        flex-direction: column;
+
+    }
+
+}
+.bank-payment {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+}
+
+.bank-header {
+    text-align: center;
+    color: #16295f;
+    margin-bottom: 20px;
+}
+
+.bank-header i {
+    font-size: 35px;
+    color: #d4a437;
+    margin-bottom: 10px;
+}
+
+.bank-header h2 {
+    margin: 0;
+}
+
+.bank-description {
+    text-align: center;
+    line-height: 1.8;
+}
+
+.bank-details {
+    background: #f7f8fa;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin: 20px 0;
+}
+
+.bank-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.bank-details div:last-child {
+    border-bottom: none;
+}
+
+.bank-details span {
+    color: #666;
+}
+
+.bank-details strong {
+    color: #16295f;
+    text-align: left;
+}
+
+.bank-notice {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #fff8e8;
+    border-right: 4px solid #d4a437;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.bank-notice i {
+    color: #d4a437;
+    margin-top: 5px;
+}
+
+.bank-notice p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.payment-confirm-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #25d366;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.payment-confirm-btn:hover {
+    opacity: .9;
+}
+.bank-payment {
+    display: none;
+    margin-top: 25px;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.bank-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #16295f;
+    margin-bottom: 15px;
+}
+
+.bank-header i {
+    color: #d4a437;
+    font-size: 25px;
+}
+
+.bank-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.bank-description {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.bank-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bank-details div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 14px;
+    background: #f7f8fb;
+    border-radius: 10px;
+}
+
+.bank-details span {
+    color: #666;
+}
+
+.bank-details strong {
+    color: #16295f;
+    text-align: left;
+    direction: ltr;
+}
+
+.bank-note {
+    margin-top: 20px;
+    padding: 18px;
+    background: #fff8e7;
+    border-right: 4px solid #d4a437;
+    border-radius: 12px;
+    line-height: 1.9;
+    color: #333 !important;
+    font-size: 16px;
+}
+
+.bank-note i {
+    color: #d4a437;
+}
+
+.payment-confirm {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 15px;
+    background: #16295f;
+    color: #fff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.payment-confirm:hover {
+    background: #d4a437;
+}
+
+@media (max-width: 768px) {
+
+    .bank-payment {
+        padding: 20px;
+    }
+
+    .bank-details div {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bank-details strong {
+        text-align: right;
+        word-break: break-all;
+    }
+
+}
+/* ==============================
+   Bank Transfer Notice
+============================== */
+
+.bank-notice {
+    background: #fff8e8;
+    color: #1a2f63;
+    border-right: 4px solid #d9a32a;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.bank-notice i {
+    color: #d9a32a;
+    margin-left: 8px;
+}
+
+/* زر إرسال إثبات التحويل */
+.whatsapp-proof-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 18px 20px;
+    margin-top: 20px;
+
+    background: #25D366;
+    color: #ffffff !important;
+
+    border-radius: 12px;
+    text-decoration: none;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.whatsapp-proof-btn:hover {
+    background: #1ebe5d;
+    color: #ffffff !important;
+}
+
+.whatsapp-proof-btn i {
+    color: #ffffff;
+    font-size: 22px;
+}
+.fawaterk-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 16px 20px;
+
+    background: #16295f;
+    color: #ffffff;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.fawaterk-btn:hover {
+    background: #d4a437;
+    color: #ffffff;
+}
+
+.fawaterk-btn i {
+    font-size: 20px;
+}

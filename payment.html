@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>إتمام الطلب | CREST</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family: "Cairo", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(212, 164, 54, 0.07),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(12, 36, 87, 0.06),
+                    transparent 30%
+                ),
+                #f4f7fb;
+
+            color: #0c2457;
+
+            min-height: 100vh;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =========================================
+           TOP BAR
+        ========================================= */
+
+        .top-bar {
+
+            height: 38px;
+
+            background: #0c2457;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 12px;
+
+            letter-spacing: .2px;
+
+            animation: topBarReveal 1s ease forwards;
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+
+            height: 84px;
+
+            background: white;
+
+            display: flex;
+
+            align-items: center;
+
+            box-shadow:
+                0 5px 25px rgba(0, 0, 0, .05);
+
+            position: relative;
+
+            z-index: 10;
+        }
+
+
+        .navbar-container {
+
+            width: min(1180px, 92%);
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .logo img {
+
+            width: 155px;
+
+            display: block;
+
+            transition: .4s ease;
+        }
+
+
+        .logo img:hover {
+
+            transform: scale(1.04);
+        }
+
+
+        .nav-title {
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            color: #0c2457;
+        }
+
+
+        /* =========================================
+           MAIN
+        ========================================= */
+
+        .page {
+
+            width: min(1120px, 92%);
+
+            margin: 55px auto 80px;
+
+            animation:
+                pageReveal
+                1.2s
+                cubic-bezier(.16,1,.3,1)
+                forwards;
+        }
+
+
+        /* =========================================
+           HEADING
+        ========================================= */
+
+        .page-heading {
+
+            text-align: center;
+
+            margin-bottom: 38px;
+        }
+
+
+        .page-heading .small {
+
+            color: #d4a436;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+        }
+
+
+        .page-heading h1 {
+
+            color: #0c2457;
+
+            font-size: 36px;
+
+            font-weight: 800;
+
+            margin-bottom: 9px;
+        }
+
+
+        .page-heading p {
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           CHECKOUT GRID
+        ========================================= */
+
+        .checkout {
+
+            display: grid;
+
+            grid-template-columns: 1fr 380px;
+
+            gap: 30px;
+
+            align-items: start;
+        }
+
+
+        /* =========================================
+           FORM CARD
+        ========================================= */
+
+        .form-card {
+
+            background: white;
+
+            border-radius: 25px;
+
+            padding: 35px;
+
+            border: 1px solid #edf0f5;
+
+            box-shadow:
+                0 20px 60px rgba(12, 36, 87, .08);
+
+            animation:
+                cardLeft
+                1.2s
+                cubic-bezier(.16,1,.3,1)
+                .25s
+                both;
+        }
+
+
+        /* =========================================
+           SECTION TITLE
+        ========================================= */
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            margin-bottom: 30px;
+        }
+
+
+        .section-icon {
+
+            width: 50px;
+
+            height: 50px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background: #0c2457;
+
+            color: #d4a436;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+
+        .section-title h2 {
+
+            font-size: 23px;
+
+            color: #0c2457;
+
+            margin-bottom: 2px;
+        }
+
+
+        .section-title p {
+
+            color: #999;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================================
+           FORM
+        ========================================= */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px;
+        }
+
+
+        .input-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+
+        .input-group.full {
+
+            grid-column: 1 / -1;
+        }
+
+
+        .input-group label {
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            color: #263b65;
+        }
+
+
+        .input-group input {
+
+            width: 100%;
+
+            height: 58px;
+
+            border-radius: 14px;
+
+            border: 1px solid #dfe4ec;
+
+            background: #fafbfd;
+
+            outline: none;
+
+            padding: 0 17px;
+
+            font-size: 14px;
+
+            color: #333;
+
+            transition:
+                border-color .3s ease,
+                box-shadow .3s ease,
+                background .3s ease;
+        }
+
+
+        .input-group input:focus {
+
+            background: white;
+
+            border-color: #d4a436;
+
+            box-shadow:
+                0 0 0 4px rgba(212, 164, 54, .09);
+        }
+
+
+        .input-group input::placeholder {
+
+            color: #aaa;
+        }
+
+
+        /* =========================================
+           INFO BOX
+        ========================================= */
+
+        .info-box {
+
+            margin-top: 25px;
+
+            background: #faf7ed;
+
+            border-right: 4px solid #d4a436;
+
+            border-radius: 12px;
+
+            padding: 17px 18px;
+
+            color: #725e30;
+
+            font-size: 13px;
+
+            line-height: 1.9;
+        }
+
+
+        .info-box i {
+
+            color: #d4a436;
+
+            margin-left: 5px;
+        }
+
+
+        /* =========================================
+           SUMMARY
+        ========================================= */
+
+        .summary-card {
+
+            background: #0c2457;
+
+            color: white;
+
+            border-radius: 25px;
+
+            padding: 30px;
+
+            position: sticky;
+
+            top: 25px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 65px rgba(12, 36, 87, .20);
+
+            animation:
+                cardRight
+                1.2s
+                cubic-bezier(.16,1,.3,1)
+                .45s
+                both;
+        }
+
+
+        .summary-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 250px;
+
+            height: 250px;
+
+            border-radius: 50%;
+
+            background: rgba(212, 164, 54, .08);
+
+            top: -135px;
+
+            left: -100px;
+        }
+
+
+        .summary-card::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            border-radius: 50%;
+
+            border: 1px solid rgba(212,164,54,.08);
+
+            bottom: -100px;
+
+            right: -80px;
+        }
+
+
+        .summary-content {
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        .summary-label {
+
+            color: #d4a436;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        .summary-card h2 {
+
+            font-size: 26px;
+
+            margin-top: 7px;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================================
+           PRICE
+        ========================================= */
+
+        .price-box {
+
+            background: rgba(255,255,255,.08);
+
+            border: 1px solid rgba(255,255,255,.12);
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            text-align: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .price-box span {
+
+            display: block;
+
+            color: #c5ccdb;
+
+            font-size: 12px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .price-box strong {
+
+            color: #d4a436;
+
+            font-size: 38px;
+
+            font-weight: 800;
+        }
+
+
+        .price-box small {
+
+            font-size: 14px;
+
+            color: white;
+
+            margin-right: 5px;
+        }
+
+
+        /* =========================================
+           FEATURES
+        ========================================= */
+
+        .features {
+
+            list-style: none;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 14px;
+
+            margin-bottom: 26px;
+        }
+
+
+        .features li {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #eef2f8;
+
+            font-size: 13px;
+        }
+
+
+        .features li i {
+
+            color: #d4a436;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           SUBMIT BUTTON
+        ========================================= */
+
+        .submit-btn {
+
+            width: 100%;
+
+            height: 56px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background: #d4a436;
+
+            color: #0c2457;
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: .35s ease;
+        }
+
+
+        .submit-btn:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 12px 30px rgba(212,164,54,.28);
+        }
+
+
+        .submit-btn:disabled {
+
+            cursor: default;
+
+            opacity: .85;
+
+            transform: none;
+        }
+
+
+        .submit-btn i {
+
+            margin-left: 7px;
+        }
+
+
+        /* =========================================
+           TELEGRAM BUTTON
+        ========================================= */
+
+        .telegram-btn {
+
+            width: 100%;
+
+            height: 52px;
+
+            margin-top: 12px;
+
+            border-radius: 14px;
+
+            border: 1px solid rgba(255,255,255,.22);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            font-size: 13px;
+
+            transition: .35s ease;
+        }
+
+
+        .telegram-btn:hover {
+
+            background: rgba(255,255,255,.08);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           SECURITY
+        ========================================= */
+
+        .security {
+
+            text-align: center;
+
+            margin-top: 18px;
+
+            color: #aab5ca;
+
+            font-size: 10px;
+
+            line-height: 1.8;
+        }
+
+
+        .security i {
+
+            color: #d4a436;
+
+            margin-left: 4px;
+        }
+
+
+        /* =========================================
+           SUCCESS
+        ========================================= */
+
+        .success-message {
+
+            display: none;
+
+            margin-top: 20px;
+
+            background: #e9f8f0;
+
+            border: 1px solid #c7ead6;
+
+            color: #207845;
+
+            border-radius: 13px;
+
+            padding: 15px;
+
+            text-align: center;
+
+            font-size: 13px;
+
+            animation:
+                successReveal
+                .6s
+                ease
+                forwards;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+
+            background: #0c2457;
+
+            color: #cbd3e2;
+
+            text-align: center;
+
+            padding: 24px;
+
+            font-size: 12px;
+        }
+
+
+        footer strong {
+
+            color: #d4a436;
+        }
+
+
+        /* =========================================
+           ANIMATIONS
+        ========================================= */
+
+        @keyframes topBarReveal {
+
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        @keyframes pageReveal {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        @keyframes cardLeft {
+
+            from {
+                opacity: 0;
+                transform: translateX(-35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+        @keyframes cardRight {
+
+            from {
+                opacity: 0;
+                transform: translateX(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+
+        @keyframes successReveal {
+
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 850px) {
+
+            .checkout {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .summary-card {
+
+                position: relative;
+
+                top: 0;
+
+                order: -1;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .top-bar {
+
+                font-size: 10px;
+
+                padding: 0 10px;
+
+                text-align: center;
+            }
+
+
+            .navbar {
+
+                height: 70px;
+            }
+
+
+            .navbar-container {
+
+                width: 94%;
+            }
+
+
+            .logo img {
+
+                width: 125px;
+            }
+
+
+            .nav-title {
+
+                font-size: 14px;
+            }
+
+
+            .page {
+
+                width: 94%;
+
+                margin-top: 35px;
+
+                margin-bottom: 50px;
+            }
+
+
+            .page-heading {
+
+                margin-bottom: 28px;
+            }
+
+
+            .page-heading h1 {
+
+                font-size: 28px;
+            }
+
+
+            .page-heading p {
+
+                font-size: 12px;
+
+                line-height: 1.8;
+            }
+
+
+            .form-card {
+
+                padding: 23px 18px;
+
+                border-radius: 20px;
+            }
+
+
+            .summary-card {
+
+                padding: 24px 20px;
+
+                border-radius: 20px;
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 17px;
+            }
+
+
+            .input-group.full {
+
+                grid-column: auto;
+            }
+
+
+            .section-title h2 {
+
+                font-size: 20px;
+            }
+
+
+            .section-icon {
+
+                width: 45px;
+
+                height: 45px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     TOP BAR
+========================================= -->
+
+<div class="top-bar">
+
+    CREST — خطوتك نحو فرصة مهنية أفضل
+
+</div>
+
+
+
+<!-- =========================================
+     NAVBAR
+========================================= -->
+
+<nav class="navbar">
+
+    <div class="navbar-container">
+
+        <a
+            href="index.html"
+            class="logo">
+
+            <img
+                src="images/logo.png"
+                alt="CREST">
+
+        </a>
+
+
+        <div class="nav-title">
+
+            إتمام الطلب
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main class="page">
+
+
+    <!-- TITLE -->
+
+    <div class="page-heading">
+
+        <div class="small">
+            CREST
+        </div>
+
+        <h1>
+            إتمام طلبك
+        </h1>
+
+        <p>
+            أدخل بياناتك وسنتواصل معك لاستكمال تجهيز الباقة.
+        </p>
+
+    </div>
+
+
+
+    <div class="checkout">
+
+
+        <!-- =====================================
+             CUSTOMER FORM
+        ====================================== -->
+
+        <section class="form-card">
+
+
+            <div class="section-title">
+
+                <div class="section-icon">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        بيانات العميل
+                    </h2>
+
+                    <p>
+                        أدخل بيانات التواصل بشكل صحيح
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form id="orderForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- الاسم -->
+
+                    <div class="input-group">
+
+                        <label for="customerName">
+                            الاسم الكامل
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            placeholder="اكتب اسمك الكامل"
+                            autocomplete="name"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- الجوال -->
+
+                    <div class="input-group">
+
+                        <label for="customerPhone">
+                            رقم الجوال
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customerPhone"
+                            placeholder="05xxxxxxxx"
+                            autocomplete="tel"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- الإيميل -->
+
+                    <div class="input-group full">
+
+                        <label for="customerEmail">
+                            البريد الإلكتروني
+                        </label>
+
+                        <input
+                            type="email"
+                            id="customerEmail"
+                            placeholder="example@email.com"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="info-box">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    بعد إرسال الطلب سيتم فتح تيليجرام تلقائيًا
+                    مع تجهيز رسالة تحتوي على بياناتك والباقة
+                    التي اخترتها، ثم يمكنك الضغط على إرسال.
+
+                </div>
+
+
+
+                <div
+                    class="success-message"
+                    id="successMessage">
+
+                    تم تجهيز الطلب بنجاح، جاري فتح تيليجرام...
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- =====================================
+             PACKAGE SUMMARY
+        ====================================== -->
+
+        <aside class="summary-card">
+
+
+            <div class="summary-content">
+
+
+                <div class="summary-label">
+
+                    الباقة المختارة
+
+                </div>
+
+
+                <h2 id="packageName">
+
+                    الباقة الأولى
+
+                </h2>
+
+
+
+                <!-- السعر -->
+
+                <div class="price-box">
+
+                    <span>
+                        قيمة الباقة
+                    </span>
+
+
+                    <strong id="packagePrice">
+                        90
+                    </strong>
+
+
+                    <small>
+                        ر.س
+                    </small>
+
+                </div>
+
+
+
+                <!-- المميزات -->
+
+                <ul
+                    class="features"
+                    id="packageFeatures">
+
+                </ul>
+
+
+
+                <!-- إرسال الطلب -->
+
+                <button
+                    type="button"
+                    class="submit-btn"
+                    id="submitOrder">
+
+                    <i class="fa-solid fa-paper-plane"></i>
+
+                    إرسال الطلب
+
+                </button>
+
+
+
+                <!-- تيليجرام مباشر -->
+
+                <a
+                    href="https://t.me/Crest_CV966570594464"
+                    target="_blank"
+                    class="telegram-btn">
+
+                    <i class="fa-brands fa-telegram"></i>
+
+                    تواصل معنا عبر تيليجرام
+
+                </a>
+
+
+
+                <div class="security">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    بياناتك تستخدم فقط لغرض استكمال طلبك.
+
+                </div>
+
+
+            </div>
+
+        </aside>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+    © 2022
+
+    <strong>
+        CREST
+    </strong>
+
+    — جميع الحقوق محفوظة
+
+</footer>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+
+/* =========================================
+   PACKAGE DATA
+========================================= */
+
+const packages = {
+
+
+    /* =====================================
+       PACKAGE 1
+    ===================================== */
+
+    1: {
+
+        name: "الباقة الأولى",
+
+        price: 90,
+
+        features: [
+
+            "سيرة ذاتية احترافية",
+
+            "تصميم ATS",
+
+            "ملف Word + PDF",
+
+            "LinkedIn متوفر",
+
+            "Cover Letter متوفر",
+
+            "3 تعديلات مجانية"
+
+        ]
+
+    },
+
+
+    /* =====================================
+       PACKAGE 2
+    ===================================== */
+
+    2: {
+
+        name: "الباقة الثانية",
+
+        price: 150,
+
+        features: [
+
+            "سيرة ذاتية باللغة الإنجليزية",
+
+            "تصميم ATS احترافي",
+
+            "ملف Word + PDF",
+
+            "LinkedIn متوفر",
+
+            "Cover Letter متوفر",
+
+            "3 تعديلات مجانية"
+
+        ]
+
+    },
+
+
+    /* =====================================
+       PACKAGE 3
+    ===================================== */
+
+    3: {
+
+        name: "الباقة الثالثة",
+
+        price: 170,
+
+        features: [
+
+            "سيرة ذاتية احترافية",
+
+            "تصميم ATS",
+
+            "ملف Word + PDF",
+
+            "LinkedIn Optimization",
+
+            "Cover Letter",
+
+            "مراجعة احترافية"
+
+        ]
+
+    }
+
+};
+
+
+
+/* =========================================
+   GET PACKAGE NUMBER FROM URL
+========================================= */
+
+const urlParams =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const packageNumber =
+    urlParams.get("package") || "1";
+
+
+const selectedPackage =
+    packages[packageNumber] || packages[1];
+
+
+
+/* =========================================
+   SHOW PACKAGE NAME
+========================================= */
+
+document.getElementById(
+    "packageName"
+).textContent =
+    selectedPackage.name;
+
+
+
+/* =========================================
+   SHOW PACKAGE PRICE
+========================================= */
+
+document.getElementById(
+    "packagePrice"
+).textContent =
+    selectedPackage.price;
+
+
+
+/* =========================================
+   SHOW PACKAGE FEATURES
+========================================= */
+
+const featuresContainer =
+    document.getElementById(
+        "packageFeatures"
+    );
+
+
+featuresContainer.innerHTML = "";
+
+
+selectedPackage.features.forEach(
+    function(feature) {
+
+
+        const li =
+            document.createElement("li");
+
+
+        li.innerHTML = `
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <span>
+                ${feature}
+            </span>
+
+        `;
+
+
+        featuresContainer.appendChild(li);
+
+    }
+);
+
+
+
+/* =========================================
+   SUBMIT ORDER
+========================================= */
+
+const submitButton =
+    document.getElementById(
+        "submitOrder"
+    );
+
+
+submitButton.addEventListener(
+    "click",
+    function() {
+
+
+        /* ===============================
+           FORM
+        =============================== */
+
+        const form =
+            document.getElementById(
+                "orderForm"
+            );
+
+
+        /* ===============================
+           VALIDATION
+        =============================== */
+
+        if (!form.checkValidity()) {
+
+            form.reportValidity();
+
+            return;
+        }
+
+
+        /* ===============================
+           CUSTOMER DATA
+        =============================== */
+
+        const name =
+            document.getElementById(
+                "customerName"
+            ).value.trim();
+
+
+        const phone =
+            document.getElementById(
+                "customerPhone"
+            ).value.trim();
+
+
+        const email =
+            document.getElementById(
+                "customerEmail"
+            ).value.trim();
+
+
+
+        /* ===============================
+           TELEGRAM MESSAGE
+        =============================== */
+
+        const message =
+
+`مرحبًا CREST 👋
+
+لدي طلب جديد:
+
+━━━━━━━━━━━━━━
+
+📦 الباقة:
+${selectedPackage.name}
+
+💰 السعر:
+${selectedPackage.price} ر.س
+
+━━━━━━━━━━━━━━
+
+👤 بيانات العميل:
+
+الاسم:
+${name}
+
+📱 رقم الجوال:
+${phone}
+
+📧 البريد الإلكتروني:
+${email}
+
+━━━━━━━━━━━━━━
+
+أرغب في استكمال إجراءات الطلب.
+
+شكرًا لكم.`;
+
+
+
+        /* ===============================
+           ENCODE MESSAGE
+        =============================== */
+
+        const encodedMessage =
+            encodeURIComponent(
+                message
+            );
+
+
+
+        /* ===============================
+           TELEGRAM URL
+        =============================== */
+
+        const telegramURL =
+            `https://t.me/Crest_CV966570594464?text=${encodedMessage}`;
+
+
+
+        /* ===============================
+           SUCCESS MESSAGE
+        =============================== */
+
+        const successMessage =
+            document.getElementById(
+                "successMessage"
+            );
+
+
+        successMessage.style.display =
+            "block";
+
+
+
+        /* ===============================
+           BUTTON
+        =============================== */
+
+        submitButton.disabled =
+            true;
+
+
+        submitButton.innerHTML = `
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            جاري فتح تيليجرام...
+
+        `;
+
+
+
+        /* ===============================
+           OPEN TELEGRAM
+        =============================== */
+
+        setTimeout(
+            function() {
+
+                window.location.href =
+                    telegramURL;
+
+            },
+            700
+        );
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
